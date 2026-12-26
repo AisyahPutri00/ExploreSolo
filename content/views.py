@@ -62,8 +62,12 @@ def gallery(request):
 def photo_upload(request):
     form = GalleryPhotoForm(request.POST or None, request.FILES or None)
     if form.is_valid():
-        form.save()
-        messages.success(request, 'Foto diunggah.')
+        data = form.cleaned_data
+        for image in data['images']:
+            GalleryPhoto.objects.create(
+                place=data['place'], title=data['title'],
+                image=image)
+        messages.success(request, f"{len(data['images'])} foto diunggah.")
         return redirect('content:gallery')
     return render(request, 'content/form.html', {'form': form, 'heading': 'Unggah foto'})
 
