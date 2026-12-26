@@ -19,4 +19,4 @@ class ArticleForm(BootstrapForm):
 class GalleryPhotoForm(BootstrapForm):
     class Meta:
         model = GalleryPhoto
-        fields = ['title', 'image', 'caption']
+        fields = ['place', 'title', 'image', 'caption']

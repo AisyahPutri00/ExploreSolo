@@ -59,3 +59,9 @@ class ContentTests(TestCase):
         storage, nama = photo.image.storage, photo.image.name
         photo.delete()
         self.assertFalse(storage.exists(nama))
+
+    def test_galeri_dikelompokkan_per_tempat(self):
+        for judul in ['Depan', 'Pendopo']:
+            GalleryPhoto.objects.create(title=judul, place='Keraton', image='gallery/x.jpg')
+        response = self.client.get(reverse('content:gallery'))
+        self.assertContains(response, '>Keraton</h2>', count=1)

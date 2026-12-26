@@ -54,8 +54,8 @@ def article_delete(request, pk):
 
 
 def gallery(request):
-    page = Paginator(GalleryPhoto.objects.all(), 12).get_page(request.GET.get('page'))
-    return render(request, 'content/gallery.html', {'page': page})
+    photos = GalleryPhoto.objects.order_by('place', '-uploaded_at')
+    return render(request, 'content/gallery.html', {'photos': photos})
 
 
 @staff_required
